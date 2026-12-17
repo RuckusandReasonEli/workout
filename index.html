@@ -60,7 +60,7 @@ nav.tabs button.on{background:#33393f;color:var(--acc)}
 .ss{background:var(--tint);border-radius:18px;padding:12px 10px 4px;margin:14px -6px}
 .ss>p{font-weight:600;font-size:14px;padding:0 6px 10px}
 .ex{background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:12px;margin:12px 0;scroll-margin-top:16px}
-.exh{display:grid;grid-template-columns:132px minmax(0,1fr);gap:12px}
+.exh{display:grid;grid-template-columns:150px minmax(0,1fr);gap:12px}
 .pic{margin:0;position:relative;border-radius:10px;overflow:hidden;background:#f4f4f1;aspect-ratio:3/2;align-self:start;border:0;padding:0}
 .pic img{width:100%;height:100%;object-fit:cover;display:block}
 .pic span{position:absolute;right:4px;bottom:4px;background:#000a;color:#fff;font-size:12px;border-radius:6px;padding:1px 6px}
@@ -144,50 +144,51 @@ const $=s=>document.querySelector(s);
 const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const P=id=>['img/'+id+'_0.jpg','img/'+id+'_1.jpg'];
 const S=n=>['img/'+n+'.svg'];
+const DR=n=>['img/d_'+n+'_0.svg','img/d_'+n+'_1.svg'];
 const GROUPS=['Legs','Posterior chain','Chest','Back','Shoulders','Arms','Core'];
 
 /* Rest times: Singer et al. 2024 meta-analysis found a small hypertrophy benefit above 60 s and no clear extra benefit beyond 90 s.
    Heavy lower-body compounds get 120 s to protect load. Supersets pair different muscles: 30 s switch, full rest after the pair. */
 const TR=30;
 const EX={
- legpress:{n:'Leg press',t:'w',sets:3,lo:8,hi:12,rest:120,g:'Legs',img:['img/u_legpress.jpg'],cue:'Feet shoulder width. Lower until your knees reach about 90 degrees, then drive through your heels.'},
- mpchest:{n:'Multi press, chest setting',t:'w',sets:3,lo:8,hi:12,rest:90,g:'Chest',img:P('Leverage_Chest_Press'),cue:'Handles at mid-chest. Press out, 2 seconds back.'},
- pulldown:{n:'Lat pulldown, wide grip',t:'w',sets:3,lo:10,hi:12,rest:90,g:'Back',img:P('Wide-Grip_Lat_Pulldown'),cue:'Pull the bar to your upper chest, elbows down and back.'},
- rdl:{n:'Dumbbell Romanian deadlift',t:'w',u:'lb each',m:2,sets:3,lo:10,hi:10,rest:120,g:'Posterior chain',img:P('Stiff-Legged_Dumbbell_Deadlift'),cue:'Soft knees, push your hips back, 3 seconds down. Stop before your back rounds.'},
- cablelat:{n:'Cable lateral raise',t:'w',side:1,sets:2,lo:12,hi:15,rest:60,g:'Shoulders',img:P('Cable_Seated_Lateral_Raise'),cue:'Low pulley, one arm at a time. Lead with the elbow up to shoulder height.'},
- mcurl:{n:'Biceps machine curl',t:'w',sets:2,lo:10,hi:12,rest:60,g:'Arms',img:P('Machine_Bicep_Curl'),cue:'Upper arms flat on the pad. Squeeze at the top, lower slowly.'},
- backext:{n:'Back extension, ab/back machine',t:'w',sets:2,lo:12,hi:15,rest:60,g:'Posterior chain',img:['img/u_backext_0.jpg','img/u_backext_1.jpg'],cue:'Extend back with control, pause, return slowly.',note:'Photo shows the bench version of the same movement.'},
- dbss:{n:'Dumbbell Bulgarian split squat',t:'w',u:'lb each',m:2,side:1,sets:3,lo:8,hi:10,rest:120,g:'Legs',img:['img/u_dbss_0.jpg','img/u_dbss_1.jpg'],cue:'Rear foot on the bench. Drop the back knee straight down.'},
- incdb:{n:'Incline dumbbell press',t:'w',u:'lb each',m:2,sets:3,lo:8,hi:12,rest:90,g:'Chest',img:P('Incline_Dumbbell_Press'),cue:'Bench at about 30 degrees. Lower to your upper chest, press up.'},
- lowrow:{n:'Seated low row',t:'w',sets:3,lo:10,hi:12,rest:90,g:'Back',img:P('Seated_Cable_Rows'),cue:'Chest tall. Pull the handle to your stomach and squeeze your shoulder blades.'},
- kbswing:{n:'Kettlebell swing',t:'w',sets:3,lo:15,hi:15,rest:90,g:'Posterior chain',img:['img/u_kbswing_0.jpg','img/u_kbswing_1.jpg'],labs:['side','front'],cue:'Hike the bell back, snap your hips forward. Arms only guide it.'},
- mpshoulder:{n:'Multi press, shoulder setting',t:'w',sets:3,lo:8,hi:12,rest:90,g:'Shoulders',img:P('Leverage_Shoulder_Press'),cue:'Handles start at shoulder height. Press up without shrugging.'},
- chin:{n:'Chin-ups',t:'b',add:1,amrap:1,sets:3,lo:6,hi:12,rest:90,g:'Back',img:P('Chin-Up'),cue:'Underhand grip, full hang to chin over the bar. Fewer than 6? Do underhand pulldowns.'},
- rotary:{n:'Rotary torso',t:'w',side:1,sets:2,lo:12,hi:12,rest:60,g:'Core',img:['img/u_rotary.jpg'],cue:'Rotate slowly from your trunk, not your arms.'},
- kneeraise:{n:'Hanging knee raise',t:'b',sets:2,lo:12,hi:15,rest:60,g:'Core',img:P('Knee_Hip_Raise_On_Parallel_Bars'),cue:'On the captain\'s chair. Curl your knees to your chest, no swinging.'},
- bwss:{n:'Bulgarian split squat',t:'b',side:1,sets:3,lo:12,hi:20,rest:90,g:'Legs',img:P('Split_Squats'),cue:'Back foot on a chair, 3 seconds down.'},
- pushup:{n:'Push-ups',t:'b',nf:1,sets:3,lo:10,hi:25,rest:90,g:'Chest',img:P('Pushups'),cue:'Stop 1 to 2 reps shy of failure. Feet on a chair once 25 gets easy.'},
- widow:{n:'Back widows',t:'b',sets:3,lo:12,hi:15,rest:90,g:'Back',img:['img/u_widow.jpg'],cue:'On your back, knees bent. Drive your elbows down, hold 2 seconds at the top.'},
- slbridge:{n:'Single-leg glute bridge',t:'b',side:1,sets:3,lo:12,hi:15,rest:60,g:'Posterior chain',img:P('Single_Leg_Glute_Bridge'),cue:'2-second squeeze at the top.'},
- pike:{n:'Pike push-up',t:'b',sets:3,lo:8,hi:12,rest:90,g:'Shoulders',img:['img/u_pike.jpg'],cue:'Hips high. Lower the top of your head toward your hands.'},
- supermanp:{n:'Superman pulls',t:'b',sets:3,lo:12,hi:12,rest:60,g:'Posterior chain',img:P('Superman'),cue:'Lift chest and legs, pull elbows to your ribs, hold 2 seconds, reach back out.'},
- cossack:{n:'Cossack squat',t:'b',side:1,sets:3,lo:8,hi:10,rest:90,g:'Legs',img:['img/u_cossack.jpg'],cue:'Wide stance. Sit into one hip with the other leg straight, toes up.'},
- dips:{n:'Chair dips',t:'b',sets:3,lo:8,hi:15,rest:90,g:'Arms',img:P('Bench_Dips'),cue:'Hands on a sturdy chair, elbows straight back, lower to 90 degrees.'},
- doorrow:{n:'Doorframe row',t:'b',side:1,sets:3,lo:12,hi:15,rest:90,g:'Back',img:P('Bodyweight_Mid_Row'),cue:'Grip the frame with one hand, lean back, row your chest to it.'},
- slidecurl:{n:'Sliding hamstring curl',t:'b',sets:3,lo:8,hi:12,rest:90,g:'Posterior chain',img:['img/u_slidecurl.jpg'],cue:'Heels on sliders or a towel on a hard floor, hips up. Slide your heels in and out slowly.'},
- diamond:{n:'Diamond push-up',t:'b',nf:1,sets:3,lo:8,hi:20,rest:90,g:'Arms',img:P('Push-Ups_-_Close_Triceps_Position'),cue:'Hands close under your chest, elbows tight. Stop 1 to 2 reps shy of failure.'},
- birddog:{n:'Bird dog',t:'b',side:1,sets:2,lo:10,hi:10,rest:60,g:'Core',img:['img/u_birddog_0.jpg','img/u_birddog_1.jpg'],cue:'Slow reach, 2-second hold, hips level.'},
- hollow:{n:'Hollow body hold',t:'s',sets:2,lo:30,hi:30,rest:60,g:'Core',img:['img/u_hollow_0.jpg','img/u_hollow_1.jpg'],cue:'Low back pressed into the floor the whole time.'}
+ legpress:{n:'Leg press',t:'w',sets:3,lo:8,hi:12,rest:120,g:'Legs',img:DR('legpress'),cue:'Feet shoulder width. Lower until your knees reach about 90 degrees, then drive through your heels.'},
+ mpchest:{n:'Multi press, chest setting',t:'w',sets:3,lo:8,hi:12,rest:90,g:'Chest',img:DR('mpchest'),cue:'Handles at mid-chest. Press out, 2 seconds back.'},
+ pulldown:{n:'Lat pulldown, wide grip',t:'w',sets:3,lo:10,hi:12,rest:90,g:'Back',img:DR('pulldown'),cue:'Pull the bar to your upper chest, elbows down and back.'},
+ rdl:{n:'Dumbbell Romanian deadlift',t:'w',u:'lb each',m:2,sets:3,lo:10,hi:10,rest:120,g:'Posterior chain',img:DR('rdl'),cue:'Soft knees, push your hips back, 3 seconds down. Stop before your back rounds.'},
+ cablelat:{n:'Cable lateral raise',t:'w',side:1,sets:2,lo:12,hi:15,rest:60,g:'Shoulders',img:DR('cablelat'),cue:'Low pulley, one arm at a time. Lead with the elbow up to shoulder height.'},
+ mcurl:{n:'Biceps machine curl',t:'w',sets:2,lo:10,hi:12,rest:60,g:'Arms',img:DR('mcurl'),cue:'Upper arms flat on the pad. Squeeze at the top, lower slowly.'},
+ backext:{n:'Back extension, ab/back machine',t:'w',sets:2,lo:12,hi:15,rest:60,g:'Posterior chain',img:DR('backext'),cue:'Extend back with control, pause, return slowly.'},
+ dbss:{n:'Dumbbell Bulgarian split squat',t:'w',u:'lb each',m:2,side:1,sets:3,lo:8,hi:10,rest:120,g:'Legs',img:DR('dbss'),cue:'Rear foot on the bench. Drop the back knee straight down.'},
+ incdb:{n:'Incline dumbbell press',t:'w',u:'lb each',m:2,sets:3,lo:8,hi:12,rest:90,g:'Chest',img:DR('incdb'),cue:'Bench at about 30 degrees. Lower to your upper chest, press up.'},
+ lowrow:{n:'Seated low row',t:'w',sets:3,lo:10,hi:12,rest:90,g:'Back',img:DR('lowrow'),cue:'Chest tall. Pull the handle to your stomach and squeeze your shoulder blades.'},
+ kbswing:{n:'Kettlebell swing',t:'w',sets:3,lo:15,hi:15,rest:90,g:'Posterior chain',img:DR('kbswing'),cue:'Hike the bell back, snap your hips forward. Arms only guide it.'},
+ mpshoulder:{n:'Multi press, shoulder setting',t:'w',sets:3,lo:8,hi:12,rest:90,g:'Shoulders',img:DR('mpshoulder'),cue:'Handles start at shoulder height. Press up without shrugging.'},
+ chin:{n:'Chin-ups',t:'b',add:1,amrap:1,sets:3,lo:6,hi:12,rest:90,g:'Back',img:DR('chin'),cue:'Underhand grip, full hang to chin over the bar. Fewer than 6? Do underhand pulldowns.'},
+ rotary:{n:'Rotary torso',t:'w',side:1,sets:2,lo:12,hi:12,rest:60,g:'Core',img:DR('rotary'),cue:'Rotate slowly from your trunk, not your arms.'},
+ kneeraise:{n:'Hanging knee raise',t:'b',sets:2,lo:12,hi:15,rest:60,g:'Core',img:DR('kneeraise'),cue:'On the captain\'s chair. Curl your knees to your chest, no swinging.'},
+ bwss:{n:'Bulgarian split squat',t:'b',side:1,sets:3,lo:12,hi:20,rest:90,g:'Legs',img:DR('bwss'),cue:'Back foot on a chair, 3 seconds down.'},
+ pushup:{n:'Push-ups',t:'b',nf:1,sets:3,lo:10,hi:25,rest:90,g:'Chest',img:DR('pushup'),cue:'Stop 1 to 2 reps shy of failure. Feet on a chair once 25 gets easy.'},
+ widow:{n:'Back widows',t:'b',sets:3,lo:12,hi:15,rest:90,g:'Back',img:DR('widow'),cue:'On your back, knees bent. Drive your elbows down, hold 2 seconds at the top.'},
+ slbridge:{n:'Single-leg glute bridge',t:'b',side:1,sets:3,lo:12,hi:15,rest:60,g:'Posterior chain',img:DR('slbridge'),cue:'2-second squeeze at the top.'},
+ pike:{n:'Pike push-up',t:'b',sets:3,lo:8,hi:12,rest:90,g:'Shoulders',img:DR('pike'),cue:'Hips high. Lower the top of your head toward your hands.'},
+ supermanp:{n:'Superman pulls',t:'b',sets:3,lo:12,hi:12,rest:60,g:'Posterior chain',img:DR('supermanp'),cue:'Lift chest and legs, pull elbows to your ribs, hold 2 seconds, reach back out.'},
+ cossack:{n:'Cossack squat',t:'b',side:1,sets:3,lo:8,hi:10,rest:90,g:'Legs',img:DR('cossack'),cue:'Wide stance. Sit into one hip with the other leg straight, toes up.'},
+ dips:{n:'Chair dips',t:'b',sets:3,lo:8,hi:15,rest:90,g:'Arms',img:DR('dips'),cue:'Hands on a sturdy chair, elbows straight back, lower to 90 degrees.'},
+ doorrow:{n:'Doorframe row',t:'b',side:1,sets:3,lo:12,hi:15,rest:90,g:'Back',img:DR('doorrow'),cue:'Grip the frame with one hand, lean back, row your chest to it.'},
+ slidecurl:{n:'Sliding hamstring curl',t:'b',sets:3,lo:8,hi:12,rest:90,g:'Posterior chain',img:DR('slidecurl'),cue:'Heels on sliders or a towel on a hard floor, hips up. Slide your heels in and out slowly.'},
+ diamond:{n:'Diamond push-up',t:'b',nf:1,sets:3,lo:8,hi:20,rest:90,g:'Arms',img:DR('diamond'),cue:'Hands close under your chest, elbows tight. Stop 1 to 2 reps shy of failure.'},
+ birddog:{n:'Bird dog',t:'b',side:1,sets:2,lo:10,hi:10,rest:60,g:'Core',img:DR('birddog'),cue:'Slow reach, 2-second hold, hips level.'},
+ hollow:{n:'Hollow body hold',t:'s',sets:2,lo:30,hi:30,rest:60,g:'Core',img:DR('hollow'),cue:'Low back pressed into the floor the whole time.'}
 };
 const W={
  ga:{n:'Gym A',at:'gym',focus:'Leg press, chest press, pulldown, RDL',blocks:[['legpress'],['mpchest','pulldown'],['rdl'],['cablelat','mcurl'],['backext']],
-   fin:{n:'Air bike intervals',work:20,rest:40,rounds:5,img:['img/u_airbike.jpg'],cue:'20 seconds all-out, 40 seconds easy.'}},
+   fin:{n:'Air bike intervals',work:20,rest:40,rounds:5,img:DR('airbike'),cue:'20 seconds all-out, 40 seconds easy.'}},
  gb:{n:'Gym B',at:'gym',focus:'Split squat, incline press, row, swings',blocks:[['dbss'],['incdb','lowrow'],['kbswing'],['mpshoulder','chin'],['rotary','kneeraise']],
-   fin:{n:'Rower intervals',work:30,rest:30,rounds:5,img:P('Rowing_Stationary'),cue:'30 seconds hard, 30 seconds easy.'}},
+   fin:{n:'Rower intervals',work:30,rest:30,rounds:5,img:DR('rower'),cue:'30 seconds hard, 30 seconds easy.'}},
  ba:{n:'Bodyweight A',at:'home',focus:'Split squat, push-ups, back widows, pike',blocks:[['bwss'],['pushup','widow'],['slbridge'],['pike'],['supermanp']],
-   fin:{n:'Burpee intervals',work:20,rest:10,rounds:8,img:['img/u_burpee.jpg'],cue:'20 seconds on, 10 seconds off.'}},
+   fin:{n:'Burpee intervals',work:20,rest:10,rounds:8,img:DR('burpee'),labs:['plank','jump'],cue:'20 seconds on, 10 seconds off.'}},
  bb:{n:'Bodyweight B',at:'home',focus:'Cossack squat, dips, doorframe row, curls',blocks:[['cossack'],['dips','doorrow'],['slidecurl'],['diamond'],['birddog','hollow']],
-   fin:{n:'Squat jumps and mountain climbers',work:30,rest:30,rounds:6,img:['img/Freehand_Jump_Squat_0.jpg','img/Mountain_Climbers_0.jpg'],cue:'Alternate the two moves each round: 30 seconds on, 30 off.'}}
+   fin:{n:'Squat jumps and mountain climbers',work:30,rest:30,rounds:6,img:DR('squatjump'),labs:['squat jump','climber'],cue:'Alternate the two moves each round: 30 seconds on, 30 off.'}}
 };
 const order=wid=>{const o=[];for(const b of W[wid].blocks){const mx=Math.max(...b.map(e=>EX[e].sets));for(let i=0;i<mx;i++)for(const e of b)if(i<EX[e].sets)o.push([e,i])}return o};
 const blockOf=(wid,e)=>W[wid].blocks.find(b=>b.includes(e));
@@ -280,7 +281,7 @@ function exCard(wid,e,next){const ex=EX[e],a=D.active,log=(a.log[e]||[]),prev=la
     <label><input data-k="r" inputmode="numeric" aria-label="${unit} set ${i+1}" value="${esc(s.r??'')}" placeholder="${ex.amrap||ex.nf?'max':ex.t==='s'?ex.lo:ex.lo===ex.hi?ex.lo:ex.lo+'-'+ex.hi}"><span>${unit}</span></label>
     <button class="sv" data-act="saveset">${done?'Update':'Save'}</button></div>`}).join('');
   const two=ex.img.length>1;
-  return `<article class="ex" id="ex-${e}"><div class="exh"><button class="pic" data-act="flip" data-n="0" aria-label="Reference image for ${esc(ex.n)}${two?', tap to see the other view':''}"><img src="${ex.img[0]}" alt="${esc(ex.n)} reference" loading="lazy">${two?'<span>'+(ex.labs?ex.labs[0]:'start')+'</span>':''}</button>
+  return `<article class="ex" id="ex-${e}"><div class="exh"><button class="pic" data-act="flip" data-n="0" aria-label="Reference drawing for ${esc(ex.n)}${two?', tap to see the other view':''}"><img src="${ex.img[0]}" alt="${esc(ex.n)} reference" loading="lazy">${two?'<span>'+(ex.labs?ex.labs[0]:'start')+'</span>':''}</button>
   <div><h3>${esc(ex.n)}</h3><p class="tgt">${ex.sets} × ${tgt}${ex.side?' per side':''}</p><p class="fine">Rest ${mmss(ex.rest)}${ex.u?' · weight is per dumbbell':''}</p></div></div>
   <p class="cue">${esc(ex.cue)}</p>${ex.note?`<p class="fine">${esc(ex.note)}</p>`:''}${hint}<div class="rows">${rows}</div></article>`}
 
@@ -291,7 +292,7 @@ views.workout=()=>{const a=D.active;if(!a){V={v:'home'};return views.home()}cons
   return `<div class="top wtop"><div class="wrap" style="display:block"><div style="display:flex;justify-content:space-between;gap:12px;align-items:center"><button class="btn ghost" data-act="home">Back</button><p class="sub" id="elapsed" style="margin:0"></p></div>
   <h1 style="margin-top:14px">${esc(w.n)}</h1><p class="sub">${done} of ${o.length} sets done</p><div class="pbar"><i style="width:${(done/o.length*100).toFixed(1)}%"></i></div></div></div>
   <div class="wrap">${blocks}
-  <article class="ex fin" id="fin"><div class="exh"><div class="pic"><img src="${f.img[0]}" alt="${esc(f.n)} reference" loading="lazy"></div><div><p class="fine">Finisher</p><h3>${esc(f.n)}</h3><p class="tgt">${f.rounds} rounds · ${f.work}s / ${f.rest}s</p></div></div>
+  <article class="ex fin" id="fin"><div class="exh"><button class="pic" data-act="flip" data-n="0" aria-label="Reference drawing for ${esc(f.n)}, tap for the other view"><img src="${f.img[0]}" alt="${esc(f.n)} reference" loading="lazy"><span>${f.labs?f.labs[0]:'start'}</span></button><div><p class="fine">Finisher</p><h3>${esc(f.n)}</h3><p class="tgt">${f.rounds} rounds · ${f.work}s / ${f.rest}s</p></div></div>
   <p class="cue">${esc(f.cue)}</p>${f.note?`<p class="fine">${esc(f.note)}</p>`:''}<div class="endbtns"><button class="btn" data-act="interval">${fd2?'Done: '+f.rounds+' rounds. Run again':a.fin?'Rounds done: '+a.fin+'. Restart intervals':'Start interval timer'}</button></div></article>
   <div class="endbtns"><button class="btn" data-act="finish">${armed==='finish'?'Tap again to finish ('+(o.length-done)+' sets not logged)':'Finish workout'}</button><button class="btn danger" data-act="discard">${armed==='discard'?'Tap again to discard this workout':'Discard workout'}</button></div></div>`};
 
@@ -421,7 +422,7 @@ document.addEventListener('click',ev=>{const b=ev.target.closest('[data-act]');i
     if(!D.active){D.active={wid,start:Date.now(),log:{},fin:0};save()}awake(true);go({v:'workout'});break}
   case 'resume':awake(true);go({v:'workout'});break;
   case 'home':go({v:'home'});break;
-  case 'flip':{const ex=EX[b.closest('.ex').id.slice(3)];if(!ex||ex.img.length<2)break;const n=b.dataset.n==='0'?1:0;b.dataset.n=n;b.querySelector('img').src=ex.img[n];const lb=ex.labs||['start','end'];b.querySelector('span').textContent=lb[n];break}
+  case 'flip':{const cid=b.closest('.ex').id,ex=cid==='fin'?W[D.active.wid].fin:EX[cid.slice(3)];if(!ex||ex.img.length<2)break;const n=b.dataset.n==='0'?1:0;b.dataset.n=n;b.querySelector('img').src=ex.img[n];const lb=ex.labs||['start','end'];b.querySelector('span').textContent=lb[n];break}
   case 'saveset':saveSet(b.closest('.row'));break;
   case 'tadj':if(T&&T.mode==='rest'){T.end+=(+b.dataset.s)*1000;T.total=Math.max(1,T.total+(+b.dataset.s));tick()}break;
   case 'tskip':T=null;showTimer(false);if(V.v==='workout')render(true);break;

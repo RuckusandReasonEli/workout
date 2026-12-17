@@ -13,6 +13,6 @@ Proof of concept. Open `index.html` (or the GitHub Pages site) on a phone and us
 
 Data is stored in the browser on the device (localStorage). Use Settings > Copy backup to save a copy.
 
-## Image credits
+## Images
 
-Photos named like `Leg_Press_0.jpg` come from the [Free Exercise DB](https://github.com/yuhonas/free-exercise-db), released into the public domain (Unlicense). Images named `u_*.jpg` were supplied by the owner.
+All exercise drawings in `img/` are original flat illustrations made for this app (one start and one end pose per movement).
